@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DPR to Award Assistant</title>
+<style>
+:root{--bg:#eef2f4;--ink:#14232e;--mute:#53636e;--pine:#1f6b4f;--red:#b3472b;--line:#c9d3d9;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--ink);color:#fff;padding:18px 16px}h1{margin:0;font:600 1.5rem Georgia,serif}header p{margin:4px 0 0;color:#b8c7d0;font-size:.9rem}
+nav{display:flex;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav button{flex:1;padding:14px 4px;border:0;background:none;font:inherit;color:var(--mute);border-bottom:3px solid transparent}
+nav button.on{color:var(--ink);border-color:var(--pine);font-weight:600}
+main{max-width:760px;margin:auto;padding:16px}section{display:none}section.on{display:block}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:.9rem}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+textarea{min-height:200px;font-size:.9rem}.row{display:flex;gap:10px}.row>div{flex:1}
+button.go{margin:16px 8px 0 0;padding:12px 18px;border:0;border-radius:6px;background:var(--pine);color:#fff;font:600 1rem system-ui}
+button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+h2{font:600 1.15rem Georgia,serif;margin:22px 0 6px}.cl{background:var(--card);border-left:4px solid var(--pine);padding:10px 12px;margin:8px 0;border-radius:0 6px 6px 0}
+.cl small,.mute{color:var(--mute)}table{width:100%;border-collapse:collapse;background:#fff;font-size:.85rem}
+td,th{padding:7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.wrap{overflow-x:auto}
+.bid{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}
+.bid.dq{border-color:var(--red)}.tot{font:600 1.6rem Georgia,serif}.bad{color:var(--red);font-weight:600}.ok{color:var(--pine);font-weight:600}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600}.ev{font-size:.8rem;color:var(--mute)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+</style></head><body>
+<header><h1>DPR to Award Assistant</h1><p>Draft a compliant RFP, then score vendor bids against it. Runs in your browser; nothing is uploaded.</p></header>
+<nav><button id="t0" class="on">1 Draft</button><button id="t1">2 Criteria</button><button id="t2">3 Bids</button></nav>
+<main>
+<section id="s0" class="on">
+<label for="title">Project title</label><input id="title" value="Hill road repair, Tehri block">
+<div class="row"><div><label for="dept">Department</label><select id="dept"><option>PWD</option><option>Rural Development</option><option>Tourism</option><option>Disaster Management</option></select></div>
+<div><label for="type">Project type</label><select id="type"><option>Civil works (road/bridge)</option><option>Building</option><option>Water supply</option><option>IT / Software</option><option>Disaster mitigation</option><option>Tourism infrastructure</option></select></div></div>
+<div class="row"><div><label for="terrain">Terrain</label><select id="terrain"><option value="plains">Plains</option><option value="hills" selected>Hills</option><option value="high">High altitude</option><option value="remote">Remote hills</option></select></div>
+<div><label for="budget">Budget (Rs lakh)</label><input id="budget" type="number" min="1" value="50"></div>
+<div><label for="months">Months</label><input id="months" type="number" min="1" value="10"></div></div>
+<button class="go" id="gen">Generate RFP draft</button><button class="go alt" id="copy">Copy draft</button>
+<div id="draft"></div></section>
+<section id="s1"><p class="mute">Generate a draft first.</p></section>
+<section id="s2"><p class="mute">Paste each bid as text. Start with "Vendor: name" and separate bids with a line of ---.</p>
+<label for="bids">Vendor bids</label><textarea id="bids"></textarea>
+<button class="go" id="eval">Score bids</button><button class="go alt" id="smp">Load sample bids</button><div id="res"></div></section>
+</main>
+<script src="rules.js"></script><script src="engine.js"></script><script src="sample.js"></script><script src="app.js"></script>
+</body></html>
