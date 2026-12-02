@@ -1,0 +1,32 @@
+// Rule base. Values are editable defaults: officers must confirm against current GFR / Uttarakhand Procurement Rules.
+const PARAMS={emdPct:2,perfPct:5,ldPerWeek:0.5,ldCap:10,bidValidity:90,minSimilar:2,dlp:12,
+  terrain:{plains:0,hills:15,high:25,remote:35}}; // terrain loading % = ASSUMED, replace with department SoR
+const RULES=[
+{id:"S0",sec:"scope",t:"The Department of {{dept}} invites bids for \"{{title}}\" ({{type}}), estimated at Rs {{budget}} lakh, to be completed in {{months}} months. Site terrain: {{terrainLabel}}.",src:"Officer input"},
+{id:"E1",sec:"eligibility",t:"The bidder must be a registered legal entity holding a valid GST registration.",src:"GFR 2017, Ch. 6 (verify clause)"},
+{id:"E2",sec:"eligibility",t:"The bidder must have completed at least {{minSimilar}} similar projects in the last five years, with proof of completion.",src:"GFR 2017, Ch. 6; Uttarakhand Procurement Rules (verify clause)"},
+{id:"E3",sec:"eligibility",hill:1,t:"The bidder must show it can mobilise in {{terrainLabel}}, including a local office or site base in Uttarakhand.",src:"Department terrain policy (confirm)"},
+{id:"E4",sec:"eligibility",t:"Purchase preference applies to MSEs and Make in India suppliers as per the prevailing orders.",src:"Public Procurement Policy for MSEs 2012; Public Procurement (Preference to Make in India) Order 2017"},
+{id:"C1",sec:"cost",hill:1,t:"The estimate of Rs {{budget}} lakh includes terrain loading of {{loading}}% (Rs {{loadAmt}} lakh) over a base of Rs {{base}} lakh, to be supported by the Schedule of Rates and hill-area allowances.",src:"Department SoR (attach); loading % is an assumed default"},
+{id:"C2",sec:"cost",plain:1,t:"The estimate of Rs {{budget}} lakh is based on the current Schedule of Rates.",src:"Department SoR (attach)"},
+{id:"C3",sec:"cost",t:"Bidders must furnish earnest money of Rs {{emd}} lakh ({{emdPct}}%). It is returned to unsuccessful bidders after award.",src:"GFR 2017, Ch. 6 (bid security)"},
+{id:"C4",sec:"cost",t:"The successful bidder must furnish performance security of Rs {{perf}} lakh ({{perfPct}}%) before signing, valid until completion plus the defect liability period.",src:"GFR 2017, Ch. 6 (performance security)"},
+{id:"EV1",sec:"evaluation",t:"Evaluation uses technical score (70 marks) plus price score (30 marks). Only bids that pass all mandatory clauses are scored.",src:"GFR 2017, Ch. 6 (QCBS)"},
+{id:"EV2",sec:"evaluation",t:"Mandatory clauses are pass/fail. A bid failing any mandatory clause is rejected with recorded reasons.",src:"GFR 2017, Ch. 6"},
+{id:"EV3",sec:"evaluation",t:"Every score must cite the bid text and the RFP clause behind it. The evaluation committee signs the scorecard.",src:"Audit trail for CAG / internal review"},
+{id:"P1",sec:"payment",t:"Payments are milestone-based. No advance is paid without an equivalent bank guarantee.",src:"GFR 2017, Ch. 6 (advance payment)"},
+{id:"P2",sec:"payment",hill:1,t:"The schedule must allow for monsoon months (June to September) and road closures in {{terrainLabel}}.",src:"Department practice (confirm)"},
+{id:"S1",sec:"sla",t:"Liquidated damages of {{ld}}% of contract value per week of delay apply, capped at {{ldCap}}%.",src:"GFR 2017, Ch. 6; Indian Contract Act 1872, s.74 (verify rates)"},
+{id:"S2",sec:"sla",d:["PWD","Rural Development"],t:"A defect liability period of {{dlp}} months applies, with third-party quality testing.",src:"Department works manual (confirm)"},
+{id:"S3",sec:"sla",d:["Disaster Management"],t:"The contractor must mobilise within 48 hours of the work order for restoration works.",src:"Disaster Management Act 2005 (verify)"},
+{id:"CY1",sec:"security",it:1,t:"Hosting must be in India, on a MeitY-empanelled cloud or a government data centre.",src:"MeitY cloud empanelment guidelines (verify)"},
+{id:"CY2",sec:"security",it:1,t:"The vendor must comply with the IT Act 2000 and report cyber incidents to CERT-In within 6 hours.",src:"IT Act 2000; CERT-In Directions 2022"},
+{id:"CY3",sec:"security",it:1,t:"Personal data must be processed only as the Department directs, in line with the DPDP Act 2023.",src:"DPDP Act 2023"},
+{id:"CY4",sec:"security",it:1,t:"A security audit by a CERT-In empanelled auditor is required before go-live.",src:"CERT-In empanelled auditors list"},
+{id:"CY5",sec:"security",it:1,t:"Source code and data belong to the Department. The vendor must provide exit and transition support.",src:"Department IT policy (confirm)"},
+{id:"G1",sec:"general",t:"Procurement follows the principles of transparency, fair competition, efficiency and accountability.",src:"GFR 2017, Ch. 6"},
+{id:"G2",sec:"general",t:"Bids are invited and received through the state e-procurement portal.",src:"Uttarakhand Procurement Rules (verify clause)"},
+{id:"G3",sec:"general",t:"Bids from blacklisted or debarred firms are rejected.",src:"GFR 2017 (debarment)"},
+{id:"G4",sec:"general",t:"The Department may reject any or all bids and must record its reasons.",src:"GFR 2017, Ch. 6"},
+{id:"G5",sec:"general",t:"Bids must remain valid for {{validity}} days from the bid due date.",src:"GFR 2017, Ch. 6 (bid validity)"}
+];
